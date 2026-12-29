@@ -1,11 +1,15 @@
 'use strict'
-const assets = {"app.bin":"b7b54c4263ac4e7bef3e85a52f9a7981d3cbd03c71160eaddbdcf24e22d89ea6","app.webmanifest":"636110269b86ee0ed82c190b1008a3fe90614e7cde3a7ae729612c26676abcb7","index.html":"90f30ed25e3ddba4feeca07ca0582da11dce91754f2032c2386a7c922bf9a87f","icon-192.png":"e6c6c1b9c2abd9ded55edcef6c90b48196cb9efeaf57a64586cc4fdaa3fe5f00","icon-512.png":"4fee359e62ee0ba21d2d980f341cca39068799ccd63f2f9dc39f7a356a194063"}
+const assets = {"app.bin":"bb92e3658170ee7a764eb6092a60c86fed10b4d7b9f77d5ac7d5769b3bcb0a42","app.webmanifest":"636110269b86ee0ed82c190b1008a3fe90614e7cde3a7ae729612c26676abcb7","index.html":"6ad4088d5fb5553197cb745c2f1f935f84a126965dee6d95d7242075cab66217","icon-192.png":"e6c6c1b9c2abd9ded55edcef6c90b48196cb9efeaf57a64586cc4fdaa3fe5f00","icon-512.png":"4fee359e62ee0ba21d2d980f341cca39068799ccd63f2f9dc39f7a356a194063"}
 const prefix = 'aib-preview-static-v021-'
-const current = prefix + '0f90ed5702b8a619'
+const current = prefix + '62eca4cffcac82a1'
 const root=self.registration.scope
 const href=file=>new URL(file,root).href
 const known=new Set(Object.keys(assets).map(href))
-const normalize=url=>url===root ? href('index.html') : url
+const normalize=url=>{
+  if(url===root||url===root+'?v=4')return href('index.html')
+  if(url===href('app.bin')+'?v=4')return href('app.bin')
+  return url
+}
 async function verified(file){
   const request=new Request(href(file),{cache:'reload',credentials:'omit',redirect:'error'})
   const r=await fetch(request)
